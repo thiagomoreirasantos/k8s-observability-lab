@@ -1,0 +1,218 @@
+# =============================================================================
+# .NET / C# Projects
+# =============================================================================
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+
+## Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Rider
+.idea/
+*.sln.iml
+
+## User-specific files
+*.suo
+*.user
+*.sln.docstates
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## StyleCop
+StyleCopReport.xml
+
+## Files built by Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+## Visual C++
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+## Web workbench
+.sass-cache/
+
+## Stores
+*.pubxml
+!**/[Pp]ublish[Pp]rofiles/*.pubxml
+*.azurePubxml
+*.pubxml.user
+
+## Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+## Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+## Dotnet
+*.dotCover
+.dotnet/
+dotnetcore/
+
+## Local History for Visual Studio
+.localhistory/
+
+## JetBrains
+*.sln.DotSettings
+*.sln.DotSettings.user
+
+## Entity Framework
+*.edmx.diagram
+
+## Windows Store app
+*.appx
+*.appxbundle
+*.appxupload
+
+## Backup
+*.bak
+
+## MiniProfiler
+App_Data/*.mdf
+App_Data/*.ldf
+
+## BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
+
+## Coverlet
+coverage*.json
+coverage*.xml
+coverage*.info
+
+## NCrunch
+*.ncrunchsolution
+*.ncrunchproject
+_NCrunch_*
+
+# =============================================================================
+# Docker
+# =============================================================================
+.docker/
+docker-compose.override.yml
+
+# =============================================================================
+# Kubernetes Secrets (NUNCA commitar!)
+# =============================================================================
+*-secret.yaml
+*.secret.yaml
+secrets/
+*.pem
+*.key
+
+# =============================================================================
+# Environment / Credentials
+# =============================================================================
+.env
+.env.*
+!.env.example
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json.example
+
+# =============================================================================
+# Logs e Temporários
+# =============================================================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.cache
+
+# =============================================================================
+# Pasta Audit e arquivos do Claude (excluídos do repositório)
+# =============================================================================
+audit/
+CLAUDE.md
+
+# =============================================================================
+# Outros
+# =============================================================================
+*.bak
+*.swp
+*.swo
+node_modules/

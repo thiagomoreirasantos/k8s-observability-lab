@@ -1,0 +1,70 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: obs-lab-alerts
+  namespace: monitoring
+  labels:
+    team: lab
+    env: local
+    prometheus: kube-prometheus-stack
+    role: alert-rules
+spec:
+  groups:
+    - name: svc-api-alerts
+      rules:
+        # Alert 1: High 5xx Rate
+        - alert: High5xxRate
+          expr: |
+            (
+              sum(rate(http_requests_total{service="svc-api", status=~"5.."}[5m]))
+              /
+              sum(rate(http_requests_total{service="svc-api"}[5m]))
+            ) > 0.05
+          for: 5m
+          labels:
+            severity: critical
+            service: svc-api
+          annotations:
+            summary: "High 5xx error rate on svc-api"
+            description: "svc-api has more than 5% of requests returning 5xx errors for the last 5 minutes. Current value: {{ $value | humanizePercentage }}"
+
+        # Alert 2: High Latency P95
+        - alert: HighLatencyP95
+          expr: |
+            histogram_quantile(0.95,
+              sum(rate(http_request_duration_seconds_bucket{service="svc-api"}[5m])) by (le)
+            ) > 2
+          for: 5m
+          labels:
+            severity: warning
+            service: svc-api
+          annotations:
+            summary: "High P95 latency on svc-api"
+            description: "svc-api P95 latency is above 2 seconds for the last 5 minutes. Current value: {{ $value | humanizeDuration }}"
+
+    - name: kubernetes-alerts
+      rules:
+        # Alert 3: Pod Restarting Too Much
+        - alert: PodRestartingTooMuch
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="obs-lab"}[10m]) > 3
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod {{ $labels.pod }} is restarting too frequently"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted more than 3 times in the last 10 minutes."
+
+    - name: svc-worker-alerts
+      rules:
+        # Alert 4: Worker Failures High
+        - alert: WorkerFailuresHigh
+          expr: |
+            rate(jobs_failed_total{service="svc-worker"}[5m]) > 0.1
+          for: 5m
+          labels:
+            severity: warning
+            service: svc-worker
+          annotations:
+            summary: "High job failure rate on svc-worker"
+            description: "svc-worker is experiencing more than 0.1 job failures per second for the last 5 minutes. Current rate: {{ $value }}/s"

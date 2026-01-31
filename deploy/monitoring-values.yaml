@@ -1,0 +1,97 @@
+# Helm values for kube-prometheus-stack
+# Chart: https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack
+
+# Disable Grafana - will run via Docker on host
+grafana:
+  enabled: false
+
+# Prometheus configuration
+prometheus:
+  enabled: true
+  prometheusSpec:
+    # Retention period - keep it short for lab environment
+    retention: 2d
+    retentionSize: "5GB"
+
+    # Resource limits
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: 1000m
+        memory: 2Gi
+
+    # Service monitor selector - match all ServiceMonitors
+    serviceMonitorSelector: {}
+    serviceMonitorNamespaceSelector: {}
+
+    # Pod monitor selector
+    podMonitorSelector: {}
+    podMonitorNamespaceSelector: {}
+
+    # Rule selector - match all PrometheusRules
+    ruleSelector: {}
+    ruleNamespaceSelector: {}
+
+    # Storage - use emptyDir for lab (no persistence needed)
+    storageSpec: {}
+
+# Alertmanager configuration
+alertmanager:
+  enabled: true
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 256Mi
+    storage: {}
+
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      group_by: ['alertname', 'namespace']
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 1h
+      receiver: 'default'
+    receivers:
+      - name: 'default'
+        # No actual receiver configured - alerts will just be visible in UI
+
+# Node exporter for node metrics
+nodeExporter:
+  enabled: true
+
+# kube-state-metrics for Kubernetes object metrics
+kubeStateMetrics:
+  enabled: true
+
+# Prometheus Operator
+prometheusOperator:
+  enabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Disable components not needed for local lab
+kubeApiServer:
+  enabled: true
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubelet:
+  enabled: true

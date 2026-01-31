@@ -1,0 +1,193 @@
+---
+# svc-api Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-api
+  namespace: obs-lab
+  labels:
+    app: svc-api
+    component: api
+    team: lab
+    env: local
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-api
+  template:
+    metadata:
+      labels:
+        app: svc-api
+        component: api
+        team: lab
+        env: local
+    spec:
+      containers:
+        - name: svc-api
+          image: docker.io/library/svc-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: PORT
+              value: "8080"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+---
+# svc-api Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-api
+  namespace: obs-lab
+  labels:
+    app: svc-api
+    component: api
+    team: lab
+    env: local
+spec:
+  type: ClusterIP
+  selector:
+    app: svc-api
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http
+---
+# svc-worker Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-worker
+  namespace: obs-lab
+  labels:
+    app: svc-worker
+    component: worker
+    team: lab
+    env: local
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: svc-worker
+  template:
+    metadata:
+      labels:
+        app: svc-worker
+        component: worker
+        team: lab
+        env: local
+    spec:
+      containers:
+        - name: svc-worker
+          image: docker.io/library/svc-worker:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: PORT
+              value: "8081"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 30
+---
+# svc-worker Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-worker
+  namespace: obs-lab
+  labels:
+    app: svc-worker
+    component: worker
+    team: lab
+    env: local
+spec:
+  type: ClusterIP
+  selector:
+    app: svc-worker
+  ports:
+    - port: 8081
+      targetPort: 8081
+      name: http
+---
+# loadgen Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loadgen
+  namespace: obs-lab
+  labels:
+    app: loadgen
+    component: loadgen
+    team: lab
+    env: local
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loadgen
+  template:
+    metadata:
+      labels:
+        app: loadgen
+        component: loadgen
+        team: lab
+        env: local
+    spec:
+      containers:
+        - name: loadgen
+          image: docker.io/library/loadgen:latest
+          imagePullPolicy: Never
+          env:
+            - name: TARGET_BASE_URL
+              value: "http://svc-api.obs-lab.svc.cluster.local:8080"
+            - name: SLEEP_BETWEEN_REQUESTS_MS
+              value: "500"
+            - name: ERROR_RATE_PERCENT
+              value: "10"
+            - name: LATENCY_RATE_PERCENT
+              value: "20"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

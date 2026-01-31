@@ -1,0 +1,48 @@
+---
+# ServiceMonitor for svc-api
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: svc-api
+  namespace: monitoring
+  labels:
+    app: svc-api
+    team: lab
+    env: local
+    release: kube-prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - obs-lab
+  selector:
+    matchLabels:
+      app: svc-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
+---
+# ServiceMonitor for svc-worker
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: svc-worker
+  namespace: monitoring
+  labels:
+    app: svc-worker
+    team: lab
+    env: local
+    release: kube-prometheus-stack
+spec:
+  namespaceSelector:
+    matchNames:
+      - obs-lab
+  selector:
+    matchLabels:
+      app: svc-worker
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
